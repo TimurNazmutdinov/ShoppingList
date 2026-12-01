@@ -1,6 +1,15 @@
 # Анкета заявки на продакшн (Play Console) — ответы по факту
 
-Подать ~1.12 (после 14 дней при ≥12 участниках). Отличия от шаблона Testers Community: убраны выдуманные «опросы и сессии юзабилити», «Share/Rate» — только после выхода 0.8.4. Перед отправкой сверить с `publish/closed-test-log.md`.
+## Для формы: шаг 1 «Информация о закрытом тестировании» (лимит 300 знаков на поле; проверено)
+- Как находили (188): We used a paid testing provider (Testers Community, 15 testers) and added testers from our own email list. Testers installed the app from the closed-test link on their own Android devices.
+- Легко ли найти: Легко.
+- Вовлечённость (289): Testers installed the app and used it on different Android devices and versions. Google counted 12 active participants for the whole 14 days. Engagement was moderate: not every tester covered every feature, so we also relied on the provider's report and direct messages from a few testers.
+- Отзывы (288): Collected via the provider's feedback report and direct messages. No crashes or critical bugs. Suggestions: first-launch walkthrough, better store description, captioned screenshots, Share/Rate buttons; one tester could not move an item out of “Other”. All implemented in 0.8.3 and 0.8.4.
+Шаги 2–3 формы (сведения о приложении, готовность) — подгонять под лимиты после открытия; ниже — полные версии.
+
+## Полные версии (до сокращения)
+
+Подать 2026-12-01 или позже (условия Google выполнены: 12+ тестеров, 14 дней; в Alpha сейчас 0.8.4 vc16, там уже «Поделиться»/«Оценить»). Отличия от шаблона Testers Community: убраны выдуманные «опросы и сессии юзабилити». Сверено с `publish/closed-test-log.md` 2026-12-01; отчёты Testers Community в кабинете те же (новых нет). Отправляет пользователь сам.
 
 1) Как набирали тестеров?
 We used a paid testing provider (Testers Community, 15 testers) and added our own email list. Testers installed the app from the closed-test link on their own Android devices.
@@ -11,7 +20,7 @@ We used a paid testing provider (Testers Community, 15 testers) and added our ow
 Testers installed the app, used it on different devices and Android versions, and a testing provider's report summarised their findings. Their feedback led directly to concrete changes (below). Engagement was moderate: Google counted 12 active participants throughout the test.
 
 4) Сводка отзывов и как собирали
-Feedback was collected through the testing provider's feedback report and the Play Console tester feedback channel. Findings: no crashes or critical bugs; suggestions to add a first-launch walkthrough, improve the store description (keywords such as grocery list, offline shopping), make store screenshots feature-focused with captions, and add “Share the app” and “Rate the app” options. A tester also noted that an item could not be moved out of the “Other” category.
+Feedback was collected through the testing provider's feedback report and directly from a few testers we know personally (messages), and we offered a feedback email in the Play Console tester settings. Findings: no crashes or critical bugs; suggestions to add a first-launch walkthrough, improve the store description (keywords such as grocery list, offline shopping), make store screenshots feature-focused with captions, and add “Share the app” and “Rate the app” options. A tester also noted that an item could not be moved out of the “Other” category.
 
 5) Целевая аудитория
 Everyday shoppers, families and busy people who want a simple, ad-free shopping list that works fully offline, with planning by day, budget and reminders. Languages: Russian, Kazakh, English.
@@ -28,4 +37,4 @@ Version 0.8.3: first-launch intro screen with the key features; new keyword-rich
 No crashes or critical issues reported over 14 days of closed testing on various devices; the changes requested by testers were implemented; all store declarations, privacy policy and terms are published; the release is a signed, minified AAB for arm64.
 
 10) Что сделали иначе
-Beyond the required 12 testers we used the provider's detailed report and a feedback log, prioritised changes by tester feedback, and shipped three updates (0.8.1–0.8.3) plus 0.8.4 during the test.
+Beyond the required 12 testers we used the provider's detailed report and a feedback log, prioritised changes by tester feedback, and shipped four updates (0.8.1, 0.8.2, 0.8.3, 0.8.4) during the test.
