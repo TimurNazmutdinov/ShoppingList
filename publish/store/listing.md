@@ -19,7 +19,6 @@ WHAT YOU CAN DO
 • Shopping mode: a clean view for the store. Tick off what you bought, see how much is left to buy
 • Prices and budget: quantity, price, the total of each list and how much budget remains
 • Smart suggestions: from your own history and a built-in product catalogue by category
-• Share a list as text or a file; save and restore a backup
 
 OFFLINE SHOPPING LIST, YOUR WAY
 • 14 colour profiles, light and dark themes, a calm design
@@ -43,7 +42,6 @@ Whether it is a weekly grocery run, a party menu or a quick stop for bread and m
 • Режим «В магазин»: удобный экран для магазина. Отмечайте купленное и видьте, сколько осталось купить
 • Цены и бюджет: количество, цена, сумма каждого списка и остаток бюджета
 • Умные подсказки: из вашей истории и встроенного каталога товаров по категориям
-• Поделиться списком текстом или файлом; резервная копия и восстановление
 
 СПИСОК ПОКУПОК БЕЗ ИНТЕРНЕТА
 • 14 цветовых профилей, светлая и тёмная темы, спокойный дизайн
@@ -67,7 +65,6 @@ Smart Tizim — интернетсіз толық жұмыс істейтін қ
 • «Дүкенге» режимі: дүкенге арналған ыңғайлы экран. Сатып алғаныңызды белгілеп, қанша қалғанын көріңіз
 • Баға және бюджет: саны, бағасы, әр тізімнің жалпы сомасы және бюджеттің қалдығы
 • Ақылды ұсыныстар: өз тарихыңыздан және санаттар бойынша кіріктірілген тауарлар каталогынан
-• Тізіммен мәтін немесе файл түрінде бөлісу; сақтық көшірме және қалпына келтіру
 
 ИНТЕРНЕТСІЗ САТЫП АЛУ ТІЗІМІ
 • 14 түс профилі, ашық және қараңғы тақырып, байсалды дизайн
