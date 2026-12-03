@@ -4,7 +4,7 @@ const { withDangerousMod } = require('expo/config-plugins');
 
 // Подпись под значком по языку и региону телефона. Остальные языки — expo.name («Shopping List»).
 // Ключ — суффикс папки values-*: ru-rKZ = русский с регионом «Казахстан».
-const NAMES = { ru: 'Умный список покупок', 'ru-rKZ': 'Smart Tizim', kk: 'Smart Tizim' };
+const NAMES = { ru: 'Smart Tizim', 'ru-rKZ': 'Smart Tizim', kk: 'Smart Tizim' };
 
 module.exports = function withAppNameLocales(config) {
   return withDangerousMod(config, [
