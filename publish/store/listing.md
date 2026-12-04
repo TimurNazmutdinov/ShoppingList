@@ -1,12 +1,12 @@
 # Страница в Google Play (черновик)
 
 Лимиты Google Play: название ≤ 30 символов, краткое описание ≤ 80, полное ≤ 4000 (держим ≤ 1500). Языки магазина: ru-RU, kk, en-US (по умолчанию — en-US). Казахский текст проверяет носитель.
-Названия (решение 2026-12-03, ≤ 30 символов): **ru** «Список покупок: Smart Tizim» · **kk** «Сатып алу тізімі: Smart Tizim» · **en** «Shopping List: Smart Tizim». Прежние имена («Умный список покупок», «Smart Shopping List») — в строке «также известно как» в конце описаний.
+Названия (решение 2026-12-04, ≤ 30 символов; вернули точные поисковые фразы — после «Shopping List: Smart Tizim» приложение пропало из поиска): **ru** «Умный список покупок» · **kk** «Smart Tizim» · **en** «Smart Shopping List». Другие имена — в строке «также известно как» в конце описаний.
 Разработчик: quiteusefulapp · quiteusefulapp@gmail.com. Категория: «Покупки» (Shopping) или «Продуктивность» — на выбор. Цена: бесплатно, без рекламы и встроенных покупок.
 
 ---
 ## English (en-US) — язык по умолчанию
-**Title:** Shopping List: Smart Tizim
+**Title:** Smart Shopping List
 **Short:** Grocery list for quick offline shopping: plan by day, budget, reminders
 **Full:**
 Smart Shopping List is a simple grocery list and shopping planner that works fully offline: no internet, no account, no ads. Make a shopping list in seconds, plan it for the right day, get a reminder, and tick items off in the store. Your lists stay on your phone.
@@ -27,11 +27,11 @@ OFFLINE SHOPPING LIST, YOUR WAY
 
 Whether it is a weekly grocery run, a party menu or a quick stop for bread and milk, Smart Shopping List keeps your shopping organised.
 
-Also known as Smart Shopping List and Умный список покупок.
+Also known as Smart Tizim and Умный список покупок.
 
 ---
 ## Русский (ru-RU)
-**Название:** Список покупок: Smart Tizim
+**Название:** Умный список покупок
 **Краткое:** Список продуктов без интернета: быстрые покупки по дням, бюджет, напоминания
 **Полное:**
 «Умный список покупок» — простой список продуктов и планировщик покупок, который работает полностью без интернета: без аккаунта и без рекламы. Составьте список за секунды, назначьте нужный день, получите напоминание и отмечайте купленное в магазине. Ваши списки хранятся на вашем телефоне.
@@ -52,11 +52,11 @@ Also known as Smart Shopping List and Умный список покупок.
 
 Еженедельная закупка продуктов, меню для праздника или быстрый заход за хлебом и молоком — «Умный список покупок» поможет ничего не забыть.
 
-Также известно как «Умный список покупок» и Smart Shopping List.
+Также известно как Smart Tizim и Smart Shopping List.
 
 ---
 ## Қазақша (kk) — тексеру керек
-**Атауы:** Сатып алу тізімі: Smart Tizim
+**Атауы:** Smart Tizim
 **Қысқаша:** Интернетсіз тауар тізімі: күндер бойынша жылдам сатып алу, бюджет, еске салу
 **Толық:**
 Smart Tizim — интернетсіз толық жұмыс істейтін қарапайым тауар тізімі және сатып алуды жоспарлаушы: аккаунтсыз, жарнамасыз. Тізімді бірнеше секундта жасаңыз, керекті күнді таңдаңыз, еске салу алыңыз және дүкенде сатып алғаныңызды белгілеңіз. Тізімдеріңіз телефоныңызда сақталады.
