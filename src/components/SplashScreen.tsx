@@ -11,7 +11,8 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import Svg, { ClipPath, Circle, Defs, Ellipse, G, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
-import { t } from '@/i18n';
+import { useLocales } from 'expo-localization';
+import { dictionaries, resolveLanguage, t } from '@/i18n';
 import { SchemeDef, schemeDefs, themeDefaults } from '@/theme';
 import { Appearance } from '@/db/appearance';
 import { activeSchemeKey, splashSchemeKey } from '@/logic/schemes';
@@ -36,6 +37,12 @@ import {
 } from '@/logic/splash';
 import { IS_PROTOTYPE } from '@/config';
 
+// Заставка не зависит от языка настроек: казахский крупно, русский под ним мельче.
+const BRAND = 'Smart Tizim';
+const kk = dictionaries.kk.strings;
+const ru = dictionaries.ru.strings;
+const en = dictionaries.en.strings;
+
 const K = MARK_SIZE_DP / MARK_UNITS; // dp на единицу сетки знака
 const ART_UNITS = 70; // сторона квадрата рисунка продукта (в единицах сетки)
 const BACK_R = 170; // радиус слоя свечения и тени, dp
@@ -54,18 +61,21 @@ type Props = {
 // Тайминги и геометрия — src/logic/splashAnimation.json. До загрузки настроек показывается только фон.
 export function SplashScreen({ appearance, onShown, onFinished }: Props) {
   const system = useColorScheme();
+  const locales = useLocales();
   if (!appearance) {
     const def = schemeDefs[activeSchemeKey(themeDefaults.schemeSetting, system)];
     return <View style={[styles.root, { backgroundColor: def.tokens.bg }]} />;
   }
   // Заставка всегда фирменная: «Янтарь» при светлой теме телефона, «Какао» при тёмной — какой бы профиль ни был выбран.
   const def = schemeDefs[splashSchemeKey(system)];
-  return <LiveSplash def={def} onShown={onShown} onFinished={onFinished} />;
+  // Язык уже известен из настроек (appearance загружен) — отдельная английская заставка, остальные — казахско-русская.
+  const english = resolveLanguage(appearance.language, locales[0]?.languageCode) === 'en';
+  return <LiveSplash def={def} english={english} onShown={onShown} onFinished={onFinished} />;
 }
 
-type LiveProps = { def: SchemeDef; onShown: () => void; onFinished: () => void };
+type LiveProps = { def: SchemeDef; english: boolean; onShown: () => void; onFinished: () => void };
 
-function LiveSplash({ def, onShown, onFinished }: LiveProps) {
+function LiveSplash({ def, english, onShown, onFinished }: LiveProps) {
   const { width, height } = useWindowDimensions();
   const reduced = useReducedMotion();
   const time = useSharedValue(reduced ? TOTAL_MS : 0);
@@ -131,10 +141,25 @@ function LiveSplash({ def, onShown, onFinished }: LiveProps) {
       </Bag>
       <View style={[styles.texts, { top: cy + MARK_SIZE_DP / 2 + 24 }]} pointerEvents="none">
         <Fade id="name" time={time}>
-          <Text style={[styles.name, { color: tk.text }]}>{t('splash.name')}</Text>
+          {english ? (
+            <Text style={[styles.name, { color: tk.text }]}>{en['splash.name']}</Text>
+          ) : (
+            <>
+              <Text style={[styles.name, { color: tk.text }]}>{BRAND}</Text>
+              <Text style={[styles.nameKk, { color: tk.text }]}>{kk['splash.name'].split(' · ')[1]}</Text>
+              <Text style={[styles.nameRu, { color: tk.textMuted }]}>{ru['splash.name'].split(' · ')[1]}</Text>
+            </>
+          )}
         </Fade>
         <Fade id="slogan" time={time}>
-          <Text style={[styles.slogan, { color: tk.textMuted }]}>{t('splash.slogan')}</Text>
+          {english ? (
+            <Text style={[styles.slogan, { color: tk.textMuted }]}>{en['splash.slogan']}</Text>
+          ) : (
+            <>
+              <Text style={[styles.slogan, { color: tk.text }]}>{kk['splash.slogan']}</Text>
+              <Text style={[styles.sloganRu, { color: tk.textMuted }]}>{ru['splash.slogan']}</Text>
+            </>
+          )}
         </Fade>
         {IS_PROTOTYPE ? (
           <Fade id="badge" time={time}>
@@ -282,7 +307,10 @@ const styles = StyleSheet.create({
   texts: { position: 'absolute', left: 0, right: 0, alignItems: 'center', gap: 6 },
   fade: { alignItems: 'center' },
   name: { fontSize: 28, fontWeight: '700' },
-  slogan: { fontSize: 15 },
+  nameKk: { fontSize: 20, fontWeight: '600', marginTop: 2 },
+  nameRu: { fontSize: 16, marginTop: 2, opacity: 0.8 },
+  slogan: { fontSize: 15, marginTop: 10, textAlign: 'center' },
+  sloganRu: { fontSize: 13, marginTop: 2, opacity: 0.8, textAlign: 'center' },
   badge: { backgroundColor: '#FAC775', borderRadius: 8, paddingHorizontal: 10, paddingVertical: 3, marginTop: 8 },
   badgeText: { color: '#412402', fontSize: 12, fontWeight: '700' },
   hintBox: { position: 'absolute', left: 0, right: 0, bottom: 48, alignItems: 'center' },

@@ -21,7 +21,7 @@ export type LanguageSetting = 'system' | Lang;
 
 export const dictionaries: Record<Lang, Dictionary> = { ru, kk, en };
 
-export const languages: readonly Lang[] = ['ru', 'kk', 'en'];
+export const languages: readonly Lang[] = ['kk', 'en', 'ru'];
 
 // Названия языков всегда на самих языках.
 export const languageNames: Record<Lang, string> = { ru: 'Русский', kk: 'Қазақша', en: 'English' };

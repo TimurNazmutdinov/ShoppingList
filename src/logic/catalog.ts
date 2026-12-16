@@ -138,11 +138,12 @@ const rowFor = (e: Entry, lang: Lang, categories: readonly Category[]): HistoryR
 const KK_FOLD: Record<string, string> = { ә: 'а', ө: 'о', ү: 'у', ұ: 'у', қ: 'к', ғ: 'г', ң: 'н', һ: 'х', і: 'и' };
 const foldKey = (s: string): string => normTitle(s).replace(/[әөүұқғңһі]/g, (c) => KK_FOLD[c]);
 
-// Ищет и по названию на языке приложения, и по названиям на других языках (подсказка — на языке приложения).
+// Ищет и по названию на языке приложения, и по названиям на других языках (подсказка — на языке, где нашлось совпадение).
 // Порядок: начало названия на своём языке, начало на другом, слово на своём, слово на другом.
 export function matchCatalog(query: string, lang: Lang, categories: readonly Category[], exclude: ReadonlySet<string> = new Set(), limit = 5): HistoryRow[] {
   const q = foldKey(query);
   if (!q) return [];
+  const typedKk = /[әөүұқғңһі]/i.test(query);
   const others = (Object.keys(LANG_INDEX) as Lang[]).filter((l) => l !== lang);
   const groups: HistoryRow[][] = [[], [], [], []];
   for (const e of CATALOG) {
@@ -151,10 +152,12 @@ export function matchCatalog(query: string, lang: Lang, categories: readonly Cat
     const alt = others.map((l) => foldKey(nameOf(e, l)));
     const starts = (n: string) => n.startsWith(q);
     const word = (n: string) => n.split(' ').some((w) => w.startsWith(q));
+    // Ввод казахскими буквами (ә, ү, қ…) — подсказка по-казахски даже в русском/английском приложении.
+    const out = typedKk && lang !== 'kk' && others.includes('kk') ? 'kk' : lang;
     if (starts(own)) groups[0].push(rowFor(e, lang, categories));
-    else if (alt.some(starts)) groups[1].push(rowFor(e, lang, categories));
+    else if (alt.some(starts)) groups[1].push(rowFor(e, out, categories));
     else if (word(own)) groups[2].push(rowFor(e, lang, categories));
-    else if (alt.some(word)) groups[3].push(rowFor(e, lang, categories));
+    else if (alt.some(word)) groups[3].push(rowFor(e, out, categories));
   }
   return groups.flat().slice(0, limit);
 }
