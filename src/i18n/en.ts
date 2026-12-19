@@ -108,6 +108,9 @@ export const en: Dictionary = {
     'dish.back': 'Another dish',
     'tip.text': 'You can add several at once: “milk 1 l 450 ₸, bread, cheese 2 kg”. By text or by voice.',
     'tip.more': 'How does it work?',
+    'tip.short': 'You can add several at once',
+    'tip.collapse': 'Collapse tip',
+    'tip.expand': 'Expand tip',
     'bulk.willAdd': 'Will add',
     'bulk.total': 'Total',
     'help.open': 'Quick entry',
@@ -349,7 +352,7 @@ export const en: Dictionary = {
 
     'proto.badge': 'Prototype',
     'splash.continue': 'Tap to continue',
-    'splash.name': 'Shopping List',
+    'splash.name': 'Smart Shopping List',
     'splash.slogan': 'Add it. Buy it. Swipe it away.',
 
     'error.title': 'Something went wrong',

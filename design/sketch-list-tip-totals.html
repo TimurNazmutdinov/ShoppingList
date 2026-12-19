@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Список: суммы и подсказка</title>
+<style>
+body{margin:0;padding:24px;background:#FBF3E4;font-family:Segoe UI,Arial,sans-serif;color:#3B2A1A}
+h1{font-size:16px;margin:0 0 14px}
+.row{display:flex;gap:24px;flex-wrap:wrap}
+.col{width:320px}
+.lbl{font-size:12px;font-weight:700;color:#B8741A;margin-bottom:6px}
+.ph{background:#FFF9EE;border-radius:20px;padding:14px;box-shadow:0 2px 8px #0002;min-height:300px}
+.tot-old{color:#8a7560;font-size:13px;margin-bottom:8px}
+.tot-new{color:#3B2A1A;font-size:16px;font-weight:600;text-align:center;margin:4px 0 12px}
+.tot-new span{color:#8a7560;font-weight:400}
+.tip{background:#F3E4C8;border-radius:16px;padding:10px 14px;font-size:13px;line-height:18px;margin-bottom:8px;display:flex;gap:8px;align-items:flex-start}
+.tip .tx{flex:1}
+.tip a{color:#9A5B0F;font-weight:700}
+.chev{width:32px;height:32px;border-radius:16px;background:#E9D3AA;color:#7a4a0c;display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+.tip.closed{align-items:center;padding:8px 14px}
+.tip.closed .tx{font-weight:600}
+.item{background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:6px;font-size:14px}
+.add{background:#fff;border:1px solid #eadfc9;border-radius:24px;padding:10px 14px;color:#a8977f;font-size:14px;margin-top:8px}
+</style></head><body>
+<h1>Экран «Список покупок»: суммы по центру и крупнее; подсказка сворачивается</h1>
+<div class="row">
+ <div class="col"><div class="lbl">Сейчас</div><div class="ph">
+  <div class="tot-old">Куплено 0 ₸ · Осталось 100 ₸ · Всего 100 ₸</div>
+  <div class="item">Молоко 1 л — 100 ₸</div>
+  <div class="tip"><div class="tx">Можно сразу несколько: «молоко 1 л 450 ₸, хлеб, сыр 2 кг». Текстом или голосом. <a>Как вводить?</a></div></div>
+  <div class="add">Добавить товар…</div></div></div>
+ <div class="col"><div class="lbl">Станет: подсказка раскрыта (по умолчанию)</div><div class="ph">
+  <div class="tot-new"><span>Куплено</span> 0 ₸ · <span>Осталось</span> 100 ₸ · <span>Всего</span> 100 ₸</div>
+  <div class="item">Молоко 1 л — 100 ₸</div>
+  <div class="tip"><div class="tx">Можно сразу несколько: «молоко 1 л 450 ₸, хлеб, сыр 2 кг». Текстом или голосом. <a>Как вводить?</a></div><div class="chev">▾</div></div>
+  <div class="add">Добавить товар…</div></div></div>
+ <div class="col"><div class="lbl">Станет: подсказка свёрнута</div><div class="ph">
+  <div class="tot-new"><span>Куплено</span> 0 ₸ · <span>Осталось</span> 100 ₸ · <span>Всего</span> 100 ₸</div>
+  <div class="item">Молоко 1 л — 100 ₸</div>
+  <div class="tip closed"><div class="tx">Можно сразу несколько</div><div class="chev">▴</div></div>
+  <div class="add">Добавить товар…</div></div></div>
+</div>
+</body></html>

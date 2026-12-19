@@ -391,7 +391,7 @@ const createStyles = (colors: Palette) =>
     title: { color: colors.text, fontSize: 24, fontWeight: '700', flex: 1 },
     listArea: { flex: 1 },
     scroll: { flex: 1, paddingHorizontal: 16 },
-    totals: { color: colors.textMuted, fontSize: 13, marginBottom: 8 },
+    totals: { color: colors.text, fontSize: 13, textAlign: 'center', marginBottom: 8 },
     budget: { marginHorizontal: 12, marginBottom: 8, paddingVertical: 10, paddingHorizontal: 14, borderRadius: 14, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.cardBorder },
     budgetOver: { borderColor: colors.warn },
     budgetRow: { flexDirection: 'row', justifyContent: 'space-between' },

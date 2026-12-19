@@ -1,0 +1,20 @@
+{
+  "ru": [
+    "Два примера списка при первом запуске: на казахском и на русском",
+    "Подсказку про быстрый ввод можно свернуть",
+    "Суммы в списке по центру",
+    "Название: Smart Tizim · Список покупок"
+  ],
+  "kk": [
+    "Алғашқы іске қосуда екі үлгі тізім: қазақша және орысша",
+    "Жылдам енгізу кеңесін жасыруға болады",
+    "Тізімдегі сомалар ортада",
+    "Атауы: Smart Tizim · Сатып алу тізімі"
+  ],
+  "en": [
+    "Two example lists on first launch: Kazakh and Russian",
+    "The quick-entry tip can be collapsed",
+    "Totals in the list are centered",
+    "English splash title: Smart Shopping List"
+  ]
+}

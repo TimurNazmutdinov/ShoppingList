@@ -6,6 +6,7 @@ import { Palette, radius, useTheme } from '@/theme';
 import { Lang, languageNames, languages, t } from '@/i18n';
 import { useSettings } from '@/AppSettings';
 import { saveTermsAccepted } from '@/db/appearance';
+import { createExampleLists } from '@/logic/exampleLists';
 import { FeaturesIntro } from './FeaturesIntro';
 import { LegalDoc, LegalSheet } from './LegalSheet';
 import { PrimaryButton } from './PrimaryButton';
@@ -68,7 +69,7 @@ export function FirstRunGate({ languageSet, termsAccepted, children }: { languag
             label={t('terms.start')}
             disabled={!checked}
             onPress={() => {
-              saveTermsAccepted().catch((e) => console.warn(e));
+              saveTermsAccepted().then(() => createExampleLists()).catch((e) => console.warn(e));
               setAccepted(true);
             }}
           />
